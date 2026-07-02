@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Suno, Especially For You 💖</title>
+    <!-- Tailwind CSS for modern responsive layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for premium serif, cursive and modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for romantic indicators -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --rose-pink: #ffb7c5;
+            --rose-gold: #ffebee;
+            --dark-ruby: #4a0e17;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #fff0f2 0%, #ffe3e8 50%, #ffd1dc 100%);
+            overscroll-behavior: none;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            touch-action: manipulation;
+        }
+
+        .font-serif-luxury {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-romantic {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        /* Ambient floating hearts */
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(0) scale(0.6) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-90vh) scale(1.2) rotate(45deg);
+                opacity: 0;
+            }
+        }
+
+        .ambient-heart {
+            position: absolute;
+            pointer-events: none;
+            animation: floatHeart 6.5s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+            color: rgba(255, 105, 180, 0.6);
+            z-index: 5;
+        }
+
+        /* Smooth falling flowers action */
+        @keyframes fallIntoVase {
+            0% {
+                transform: translateY(-200px) scale(0) rotate(-60deg);
+                opacity: 0;
+            }
+            70% {
+                transform: translateY(15px) scale(1.1) rotate(5deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(0) scale(1) rotate(var(--rot));
+                opacity: 1;
+            }
+        }
+
+        .flower-stem-container {
+            animation: fallIntoVase 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.2) forwards;
+            transform-origin: bottom center;
+        }
+
+        /* Glassmorphism styling */
+        .glass-panel-mobile {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1.5px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 15px 30px -10px rgba(255, 182, 193, 0.4);
+        }
+
+        .glass-dark-lake {
+            background: rgba(14, 10, 20, 0.88);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1.5px solid rgba(255, 192, 203, 0.15);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Lotus petal bloom styling - realistic unfolding */
+        .lotus-petal {
+            transform-origin: 50% 80%;
+            transition: transform 1.8s cubic-bezier(0.19, 1, 0.22, 1), opacity 1.5s ease;
+        }
+
+        /* Ripples for lake */
+        @keyframes pulseRipple {
+            0% {
+                transform: scale(0.6);
+                opacity: 0.8;
+            }
+            100% {
+                transform: scale(2.2);
+                opacity: 0;
+            }
+        }
+
+        .water-ripple {
+            position: absolute;
+            border: 2px solid rgba(255, 182, 193, 0.4);
+            border-radius: 50%;
+            animation: pulseRipple 2.2s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+            pointer-events: none;
+        }
+
+        /* Switch tabs transition styling */
+        .tab-pane {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+            transform: scale(0.96);
+            height: 100%;
+        }
+
+        .tab-pane.active {
+            display: flex;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Custom scrollbar */
+        .scroller-custom::-webkit-scrollbar {
+            width: 4px;
+        }
+        .scroller-custom::-webkit-scrollbar-thumb {
+            background: rgba(255, 105, 180, 0.4);
+            border-radius: 4px;
+        }
+
+        /* Envelope 3D open flap effect */
+        .envelope-wrapper {
+            perspective: 1000px;
+        }
+
+        .envelope-flap {
+            transform-origin: top center;
+            transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+            z-index: 25;
+        }
+
+        .envelope-flap.open {
+            transform: rotateX(180deg);
+            z-index: 5;
+        }
+    </style>
+</head>
+<body class="flex flex-col justify-between selection:bg-pink-100 selection:text-pink-700 select-none">
+
+    <!-- Touch screen particles backdrop -->
+    <div id="ambient-particles" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- Elegant Private Header -->
+    <header class="relative z-20 w-full text-center py-4 px-4 bg-white/30 backdrop-blur-md border-b border-pink-100/40 shrink-0">
+        <div class="max-w-md mx-auto flex flex-col items-center">
+            <span class="text-pink-600 text-[10px] font-bold tracking-[0.25em] uppercase mb-0.5 animate-pulse">Our Private Special Space 💖</span>
+            <h1 id="header-title" class="font-serif-luxury text-2xl text-rose-900 font-bold tracking-wide">
+                Made With Love For My Jaan
+            </h1>
+            
+            <!-- Sleek App-like Navigation Bar -->
+            <nav class="flex justify-center gap-2 mt-3 w-full max-w-[320px]">
+                <button onclick="changeSection('bouquet')" id="tab-nav-bouquet" class="flex-1 py-2 rounded-full text-[11px] font-semibold tracking-wide transition-all duration-300 flex items-center justify-center gap-1.5 bg-pink-500 text-white shadow-md shadow-pink-200">
+                    <span>💐</span> Bouquet
+                </button>
+                <!-- HIDDEN BY DEFAULT FOR SURPRISE -->
+                <button onclick="changeSection('lotus')" id="tab-nav-lotus" class="flex-1 py-2 rounded-full text-[11px] font-semibold tracking-wide transition-all duration-300 flex items-center justify-center gap-1.5 bg-pink-50/70 text-pink-600 border border-pink-100 hidden">
+                    <span>🪷</span> Secret Lake
+                </button>
+                <button onclick="changeSection('letter')" id="tab-nav-letter" class="flex-1 py-2 rounded-full text-[11px] font-semibold tracking-wide transition-all duration-300 flex items-center justify-center gap-1.5 bg-pink-50/70 text-pink-600 border border-pink-100">
+                    <span>✉️</span> Sealed Letter
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area with Adaptive Height (No Scroll App Frame) -->
+    <main class="relative z-10 flex-grow w-full max-w-md mx-auto px-4 py-3 flex flex-col justify-center overflow-hidden">
+
+        <!-- TAB 1: BOUQUET ARRANGER (MOBILE DRAWER LOOK) -->
+        <div id="pane-bouquet" class="tab-pane active flex flex-col justify-between gap-3 h-full">
+            
+            <!-- Vase Display (Center Screen) -->
+            <div class="flex-grow flex flex-col items-center justify-center relative min-h-[220px] w-full">
+                <!-- Bouquet Glass Vase Assembly -->
+                <div class="relative w-[220px] h-[250px] flex flex-col items-center justify-end">
+                    
+                    <!-- Dynamic Stacked Flowers Container -->
+                    <div id="canvas-flowers" class="absolute inset-x-0 top-0 bottom-[65px] pointer-events-none overflow-visible z-20">
+                        <!-- Custom high fidelity detailed flower SVGs are rendered here -->
+                    </div>
+
+                    <!-- SVG Glass Vase -->
+                    <div class="relative w-[110px] h-[115px] select-none pointer-events-none z-30">
+                        <svg viewBox="0 0 100 120" class="w-full h-full filter drop-shadow-[0_8px_16px_rgba(244,143,177,0.3)]">
+                            <!-- Premium Back wall -->
+                            <path d="M30,12 C30,30 18,40 18,70 C18,100 32,116 50,116 C68,116 82,100 82,70 C82,40 70,30 70,12 Z" 
+                                  fill="rgba(255, 255, 255, 0.5)" 
+                                  stroke="rgba(255, 255, 255, 0.9)" 
+                                  stroke-width="2"/>
+                            <!-- Translucent pink tinted water level -->
+                            <path d="M19,70 C19,98 32,114.5 50,114.5 C68,114.5 81,98 81,70 C81,68 19,68 19,70 Z" 
+                                  fill="rgba(255, 192, 203, 0.45)"/>
+                            <!-- Elegant ribbon decoration -->
+                            <path d="M28,18 L72,18" stroke="#ff4081" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="50" cy="18" r="5" fill="#d81b60"/>
+                            <!-- Ribbon bows -->
+                            <path d="M50,18 C40,10 38,26 50,18" stroke="#d81b60" stroke-width="2.5" fill="none"/>
+                            <path d="M50,18 C60,10 62,26 50,18" stroke="#d81b60" stroke-width="2.5" fill="none"/>
+                            <!-- Luxury glass shine -->
+                            <path d="M32,65 C22,80 22,98 35,110" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2" stroke-linecap="round" fill="none"/>
+                            <text x="50" y="94" font-family="'Great Vibes', cursive" font-size="12" fill="#880e4f" font-weight="bold" text-anchor="middle">Especially For You</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Live Dynamic Romantic Note -->
+                <div id="dynamic-love-note" class="absolute bottom-1 left-2 right-2 p-2.5 rounded-2xl bg-white/70 border border-pink-100/60 text-center min-h-[50px] flex items-center justify-center transition-all duration-300 shadow-sm z-30">
+                    <p class="font-serif-luxury italic text-[11px] text-pink-950 leading-relaxed">
+                        "Tumhe jo phool pasand ho niche se tap karke is beautiful vase me sajao. Har phool ke sath mera ek secret message khulega..."
+                    </p>
+                </div>
+            </div>
+
+            <!-- Touch-Optimized Interaction Deck -->
+            <div class="glass-panel-mobile p-4 rounded-[2rem] flex flex-col justify-between shrink-0 mb-1 z-30 relative">
+                
+                <!-- Drawer Header -->
+                <div class="flex items-center justify-between mb-2">
+                    <h2 class="font-serif-luxury text-[13px] text-rose-950 font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-sparkles text-pink-500"></i> Tap to Add Flowers ✨
+                    </h2>
+                    <span class="text-[9px] font-bold px-2.5 py-0.5 bg-pink-100 text-pink-700 rounded-full border border-pink-200" id="flower-tracker">
+                        0 / 12 Added
+                    </span>
+                </div>
+
+                <!-- Flower Selection Grid (Premium Buttons) -->
+                <div class="grid grid-cols-3 gap-2 mb-3">
+                    <!-- Rose -->
+                    <button onclick="insertFlower('rose')" class="flex flex-col items-center p-2 rounded-2xl border border-pink-100/40 bg-white/80 active:scale-90 active:bg-pink-50 transition-all duration-200 text-center shadow-sm">
+                        <span class="text-3xl filter drop-shadow">🌹</span>
+                        <span class="text-[10px] font-bold text-rose-950 mt-1">Red Rose</span>
+                    </button>
+
+                    <!-- Tulip -->
+                    <button onclick="insertFlower('tulip')" class="flex flex-col items-center p-2 rounded-2xl border border-pink-100/40 bg-white/80 active:scale-90 active:bg-pink-50 transition-all duration-200 text-center shadow-sm">
+                        <span class="text-3xl filter drop-shadow">🌷</span>
+                        <span class="text-[10px] font-bold text-rose-950 mt-1">Blush Tulip</span>
+                    </button>
+
+                    <!-- Lily -->
+                    <button onclick="insertFlower('lily')" class="flex flex-col items-center p-2 rounded-2xl border border-pink-100/40 bg-white/80 active:scale-90 active:bg-pink-50 transition-all duration-200 text-center shadow-sm">
+                        <span class="text-3xl filter drop-shadow">🌸</span>
+                        <span class="text-[10px] font-bold text-rose-950 mt-1">Lilac Lily</span>
+                    </button>
+
+                    <!-- Sunflower -->
+                    <button onclick="insertFlower('sunflower')" class="flex flex-col items-center p-2 rounded-2xl border border-pink-100/40 bg-white/80 active:scale-90 active:bg-pink-50 transition-all duration-200 text-center shadow-sm">
+                        <span class="text-3xl filter drop-shadow">🌻</span>
+                        <span class="text-[10px] font-bold text-rose-950 mt-1">Sunflower</span>
+                    </button>
+
+                    <!-- Lavender -->
+                    <button onclick="insertFlower('lavender')" class="flex flex-col items-center p-2 rounded-2xl border border-pink-100/40 bg-white/80 active:scale-90 active:bg-pink-50 transition-all duration-200 text-center shadow-sm">
+                        <span class="text-3xl filter drop-shadow">🪻</span>
+                        <span class="text-[10px] font-bold text-rose-950 mt-1">Lavender</span>
+                    </button>
+
+                    <!-- Daisy -->
+                    <button onclick="insertFlower('daisy')" class="flex flex-col items-center p-2 rounded-2xl border border-pink-100/40 bg-white/80 active:scale-90 active:bg-pink-50 transition-all duration-200 text-center shadow-sm">
+                        <span class="text-3xl filter drop-shadow">🌼</span>
+                        <span class="text-[10px] font-bold text-rose-950 mt-1">Daisy</span>
+                    </button>
+                </div>
+
+                <!-- Controls -->
+                <div class="flex gap-2">
+                    <button onclick="emptyVase()" class="w-1/3 py-2.5 border border-pink-200 text-pink-500 rounded-xl font-semibold text-[11px] active:bg-pink-50 transition-colors">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> Reset
+                    </button>
+                    <button onclick="wrapPresent()" class="w-2/3 py-2.5 bg-gradient-to-r from-pink-500 to-rose-400 text-white rounded-xl font-bold text-[11px] active:scale-95 transition-all flex items-center justify-center gap-1.5 shadow-md shadow-pink-200">
+                        <i class="fa-solid fa-ribbon animate-bounce"></i> Wrap My Bouquet 💝
+                    </button>
+                </div>
+            </div>
+
+            <!-- Wrapping Surprise Overlay (Deep Pink & Indigo transition) -->
+            <div id="wrapping-overlay" class="absolute inset-0 bg-neutral-950/95 backdrop-blur-2xl text-white p-6 flex flex-col justify-center items-center text-center hidden z-50 transition-all duration-300 rounded-[2rem]">
+                <div class="max-w-xs flex flex-col items-center">
+                    <div class="w-16 h-16 bg-pink-500/20 text-pink-400 rounded-full flex items-center justify-center text-3xl mb-4 animate-bounce">
+                        💝
+                    </div>
+                    <h3 class="font-serif-luxury text-xl mb-2 font-bold text-pink-200">Guldasta Taiyar Hai!</h3>
+                    <p class="font-romantic text-2xl text-pink-100 mb-5" id="wrap-card-msg">"Every single flower is a promise of mine..."</p>
+                    
+                    <div class="border-t border-white/10 pt-4 mt-2 text-center">
+                        <p class="text-[11px] text-neutral-300 leading-relaxed mb-5">
+                            Waise... mujhe bohot achi tarah se yaad hai tumhara absolute favourite flower **Lotus (कमल)** hai. Tumhare liye maine ek bohot hi pyaara, secret lake garden banaya hai jahan tumhare liye ek anokha surprise chhupa hai...
+                        </p>
+                    </div>
+
+                    <div class="flex gap-3 w-full justify-center">
+                        <button onclick="unveilWrapping()" class="px-5 py-2.5 rounded-full border border-white/20 text-[10px] font-medium active:bg-white/10 transition-colors">
+                            Go Back
+                        </button>
+                        <button onclick="unlockLotusSurprise()" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-400 text-white font-bold text-[10px] hover:shadow-lg active:scale-95 transition-all flex items-center gap-1">
+                            Unlock Surprise 🪷
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- TAB 2: SECRET LOTUS GARDEN (SERENE LAGOON) -->
+        <div id="pane-lotus" class="tab-pane w-full flex-col justify-between h-full py-2">
+            
+            <div class="glass-dark-lake rounded-[2rem] p-4 flex flex-col justify-between h-full relative overflow-hidden">
+                
+                <!-- Serene water reflections -->
+                <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(circle, #f48fb1 1px, transparent 1px); background-size: 14px 14px;"></div>
+                <div class="absolute top-10 left-10 w-44 h-44 bg-pink-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="text-center shrink-0 mb-1 z-10">
+                    <span class="text-[8px] font-bold tracking-[0.25em] text-pink-400 uppercase">My Heart's Secret Lake</span>
+                    <h2 class="font-serif-luxury text-xl font-bold text-pink-100 tracking-wide mt-1">Lotus Secret Garden 🪷</h2>
+                    <p class="text-[10px] text-neutral-300 max-w-xs mx-auto leading-relaxed mt-1">
+                        Mujhe pata hai Lotus tumhara sabse pasandida phool hai. Inme se kisi bhi lotus ko touch karo aur humare pyaar ko apni aankhon ke samne khilta dekho...
+                    </p>
+                </div>
+
+                <!-- Interactive Lotus Lagoon Area -->
+                <div id="lake-lagoon" class="relative z-10 flex justify-between items-center gap-1.5 py-4 flex-grow w-full">
+                    
+                    <!-- Lotus Object 1 -->
+                    <div class="flex flex-col items-center w-[30%]">
+                        <div id="lotus-node-1" onclick="triggerLotusBloom(1)" class="w-24 h-24 flex items-center justify-center cursor-pointer transform transition-transform duration-300 active:scale-95 relative">
+                            <!-- Glowing water rings underneath -->
+                            <div id="ripple-1" class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-0">
+                                <div class="water-ripple w-16 h-16"></div>
+                            </div>
+                            <svg id="svg-lotus-1" viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_4px_8px_rgba(255,182,193,0.3)]">
+                                <!-- Leaf base -->
+                                <path d="M15,75 C20,90 80,90 85,75 C90,62 80,52 50,52 C20,52 10,62 15,75 Z" fill="#143d26" opacity="0.95"/>
+                                <!-- Back Petals (Layer 1) -->
+                                <path class="lotus-petal lotus-petal-back" d="M50,78 C15,72 10,45 48,22" fill="url(#lotus-pink-dark)" stroke="#e91e63" stroke-width="0.7"/>
+                                <path class="lotus-petal lotus-petal-back" d="M50,78 C85,72 90,45 52,22" fill="url(#lotus-pink-dark)" stroke="#e91e63" stroke-width="0.7"/>
+                                <!-- Middle Petals (Layer 2) -->
+                                <path class="lotus-petal lotus-petal-mid" d="M50,80 C24,75 18,36 49,15" fill="url(#lotus-pink-mid)" stroke="#d81b60" stroke-width="0.7"/>
+                                <path class="lotus-petal lotus-petal-mid" d="M50,80 C76,75 82,36 51,15" fill="url(#lotus-pink-mid)" stroke="#d81b60" stroke-width="0.7"/>
+                                <!-- Central Core Front Petals (Layer 3) -->
+                                <path class="lotus-petal lotus-petal-front" d="M50,83 C36,56 36,22 50,8 C64,22 64,56 50,83 Z" fill="url(#lotus-pink-light)" stroke="#c2185b" stroke-width="0.8"/>
+                                <!-- Glowing golden center -->
+                                <g class="lotus-petal lotus-stamen" opacity="0" transform="translate(50, 62) scale(0)">
+                                    <circle cx="0" cy="0" r="10" fill="#ffd54f" stroke="#ff8f00" stroke-width="0.6"/>
+                                    <circle cx="0" cy="0" r="4" fill="#fff9c4"/>
+                                </g>
+                                <circle cx="50" cy="25" r="3" fill="#ffffff" class="animate-ping" id="l1-beacon"/>
+                            </svg>
+                        </div>
+                        <span id="txt-lotus-1" class="text-[8px] font-bold text-pink-300/80 bg-rose-950/50 px-2 py-0.5 rounded-full border border-pink-500/20 text-center truncate w-full select-none mt-1">Tap to Bloom</span>
+                    </div>
+
+                    <!-- Lotus Object 2 (The Royal Princess Lotus) -->
+                    <div class="flex flex-col items-center w-[36%] scale-110">
+                        <div id="lotus-node-2" onclick="triggerLotusBloom(2)" class="w-28 h-28 flex items-center justify-center cursor-pointer transform transition-transform duration-300 active:scale-95 relative">
+                            <div id="ripple-2" class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-0">
+                                <div class="water-ripple w-20 h-20"></div>
+                            </div>
+                            <svg id="svg-lotus-2" viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_6px_12px_rgba(255,182,193,0.4)]">
+                                <!-- Leaf base -->
+                                <path d="M12,75 C18,90 82,90 88,75 C93,62 82,52 50,52 C18,52 7,62 12,75 Z" fill="#0c2d1b" opacity="0.95"/>
+                                <!-- Back Petals (Layer 1) -->
+                                <path class="lotus-petal lotus-petal-back" d="M50,78 C15,72 10,45 48,22" fill="url(#lotus-pink-dark)" stroke="#e91e63" stroke-width="0.7"/>
+                                <path class="lotus-petal lotus-petal-back" d="M50,78 C85,72 90,45 52,22" fill="url(#lotus-pink-dark)" stroke="#e91e63" stroke-width="0.7"/>
+                                <!-- Middle Petals (Layer 2) -->
+                                <path class="lotus-petal lotus-petal-mid" d="M50,80 C24,75 18,36 49,15" fill="url(#lotus-pink-mid)" stroke="#d81b60" stroke-width="0.7"/>
+                                <path class="lotus-petal lotus-petal-mid" d="M50,80 C76,75 82,36 51,15" fill="url(#lotus-pink-mid)" stroke="#d81b60" stroke-width="0.7"/>
+                                <!-- Central Core Front Petals (Layer 3) -->
+                                <path class="lotus-petal lotus-petal-front" d="M50,83 C36,56 36,22 50,8 C64,22 64,56 50,83 Z" fill="url(#lotus-pink-light)" stroke="#c2185b" stroke-width="0.8"/>
+                                <!-- Glowing golden center -->
+                                <g class="lotus-petal lotus-stamen" opacity="0" transform="translate(50, 62) scale(0)">
+                                    <circle cx="0" cy="0" r="10" fill="#ffd54f" stroke="#ff8f00" stroke-width="0.6"/>
+                                    <circle cx="0" cy="0" r="4" fill="#fff9c4"/>
+                                </g>
+                                <circle cx="50" cy="25" r="3" fill="#ffffff" class="animate-ping" id="l2-beacon"/>
+                            </svg>
+                        </div>
+                        <span id="txt-lotus-2" class="text-[8px] font-bold text-pink-100 bg-pink-600/90 px-2 py-0.5 rounded-full border border-pink-400/30 text-center truncate w-full select-none mt-1 animate-pulse">My Princess 🪷</span>
+                    </div>
+
+                    <!-- Lotus Object 3 -->
+                    <div class="flex flex-col items-center w-[30%]">
+                        <div id="lotus-node-3" onclick="triggerLotusBloom(3)" class="w-24 h-24 flex items-center justify-center cursor-pointer transform transition-transform duration-300 active:scale-95 relative">
+                            <div id="ripple-3" class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-0">
+                                <div class="water-ripple w-16 h-16"></div>
+                            </div>
+                            <svg id="svg-lotus-3" viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_4px_8px_rgba(255,182,193,0.3)]">
+                                <!-- Leaf base -->
+                                <path d="M15,75 C20,90 80,90 85,75 C90,62 80,52 50,52 C20,52 10,62 15,75 Z" fill="#143d26" opacity="0.95"/>
+                                <!-- Back Petals (Layer 1) -->
+                                <path class="lotus-petal lotus-petal-back" d="M50,78 C15,72 10,45 48,22" fill="url(#lotus-pink-dark)" stroke="#e91e63" stroke-width="0.7"/>
+                                <path class="lotus-petal lotus-petal-back" d="M50,78 C85,72 90,45 52,22" fill="url(#lotus-pink-dark)" stroke="#e91e63" stroke-width="0.7"/>
+                                <!-- Middle Petals (Layer 2) -->
+                                <path class="lotus-petal lotus-petal-mid" d="M50,80 C24,75 18,36 49,15" fill="url(#lotus-pink-mid)" stroke="#d81b60" stroke-width="0.7"/>
+                                <path class="lotus-petal lotus-petal-mid" d="M50,80 C76,75 82,36 51,15" fill="url(#lotus-pink-mid)" stroke="#d81b60" stroke-width="0.7"/>
+                                <!-- Central Core Front Petals (Layer 3) -->
+                                <path class="lotus-petal lotus-petal-front" d="M50,83 C36,56 36,22 50,8 C64,22 64,56 50,83 Z" fill="url(#lotus-pink-light)" stroke="#c2185b" stroke-width="0.8"/>
+                                <!-- Glowing golden center -->
+                                <g class="lotus-petal lotus-stamen" opacity="0" transform="translate(50, 62) scale(0)">
+                                    <circle cx="0" cy="0" r="10" fill="#ffd54f" stroke="#ff8f00" stroke-width="0.6"/>
+                                    <circle cx="0" cy="0" r="4" fill="#fff9c4"/>
+                                </g>
+                                <circle cx="50" cy="25" r="3" fill="#ffffff" class="animate-ping" id="l3-beacon"/>
+                            </svg>
+                        </div>
+                        <span id="txt-lotus-3" class="text-[8px] font-bold text-pink-300/80 bg-rose-950/50 px-2 py-0.5 rounded-full border border-pink-500/20 text-center truncate w-full select-none mt-1">Tap to Bloom</span>
+                    </div>
+
+                </div>
+
+                <!-- Custom Ambient Lotus Message Popups -->
+                <div id="box-lotus-message" class="z-10 mt-1 p-3.5 bg-pink-950/90 backdrop-blur-md rounded-2xl border border-pink-500/30 text-center min-h-[75px] flex flex-col justify-center items-center opacity-0 transition-all duration-500 pointer-events-none shrink-0 shadow-lg">
+                    <h4 class="font-serif-luxury text-pink-300 text-[10px] font-bold tracking-wider uppercase mb-0.5" id="hdr-lotus-msg">Lotus Whispers</h4>
+                    <p class="font-romantic text-xl text-pink-50 text-center leading-normal" id="desc-lotus-msg">"Lotus ko tap karo aur lake ki khamosh sargoshiyan suno..."</p>
+                </div>
+
+                <div class="mt-2 text-center shrink-0 z-10">
+                    <button onclick="changeSection('letter')" class="px-5 py-2.5 bg-gradient-to-r from-pink-500 to-rose-400 text-white font-bold text-[10px] rounded-full hover:shadow-lg active:scale-95 transition-all inline-flex items-center gap-1.5 shadow-sm shadow-pink-950">
+                        Read My Sealed Letter <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: HEARTFELT LETTER (SEAMLESS ENVELOPE) -->
+        <div id="pane-letter" class="tab-pane w-full flex-col justify-center items-center h-full relative">
+            
+            <div id="holder-letter" class="relative w-full h-[330px] flex items-center justify-center">
+                
+                <!-- MOBILE ENVELOPE CONTAINER -->
+                <div id="envelope-casing" class="absolute w-full max-w-[290px] h-[210px] bg-pink-50 rounded-2xl border border-pink-100 shadow-2xl flex flex-col justify-end items-center z-20 overflow-visible cursor-pointer transition-all duration-500 envelope-wrapper" onclick="unsealLetter()">
+                    
+                    <!-- Envelope Background Vector Layer -->
+                    <div class="absolute inset-0 w-full h-full pointer-events-none overflow-hidden rounded-2xl">
+                        <svg viewBox="0 0 100 60" class="w-full h-full" preserveAspectRatio="none">
+                            <path d="M0,0 L100,0 L100,60 L0,60 Z" fill="#ffeef2"/>
+                            <!-- Inner shadow triangles representing flaps -->
+                            <path d="M0,0 L48,32 L0,60 Z" fill="#ffd5df" opacity="0.8"/>
+                            <path d="M100,0 L52,32 L100,60 Z" fill="#ffd5df" opacity="0.8"/>
+                            <path d="M0,60 L50,30 L100,60 Z" fill="#fca8bd" stroke="rgba(255, 182, 193, 0.4)" stroke-width="0.3"/>
+                        </svg>
+                    </div>
+
+                    <!-- 3D Folding Top Flap -->
+                    <div id="envelope-flap-el" class="absolute top-0 inset-x-0 h-[105px] envelope-flap pointer-events-none">
+                        <svg viewBox="0 0 100 35" class="w-full h-full" preserveAspectRatio="none">
+                            <path d="M0,0 L50,35 L100,0 Z" fill="#fda4ba" stroke="rgba(255, 182, 193, 0.5)" stroke-width="0.3"/>
+                        </svg>
+                    </div>
+
+                    <!-- Interactive Wax Stamp Seal -->
+                    <div id="stamp-seal" class="absolute top-[48%] transform -translate-y-1/2 flex flex-col items-center justify-center z-30 transition-all duration-500">
+                        <div class="relative w-16 h-16 flex items-center justify-center cursor-pointer transform hover:scale-105 active:scale-90 transition-all">
+                            <svg viewBox="0 0 100 100" class="w-full h-full filter drop-shadow-[0_4px_10px_rgba(136,14,79,0.4)] animate-pulse">
+                                <path d="M50,5 C74,-2 92,16 95,41 C98,66 78,88 50,91 C22,94 5,71 5,46 C5,21 26,9 50,5 Z" fill="#880e4f" opacity="0.95"/>
+                                <circle cx="50" cy="50" r="34" fill="#5c002f" stroke="#880e4f" stroke-width="1.8"/>
+                                <path d="M50,66 C50,66 28,49 28,34 C28,22 37,17 45,22 C50,26 50,26 50,26 C50,26 50,26 55,22 C63,17 72,22 72,34 C72,49 50,66 50,66 Z" fill="#ff4081"/>
+                            </svg>
+                            <span class="absolute inset-0 flex items-center justify-center text-[8px] text-pink-100 font-extrabold tracking-wider select-none mt-1">TAP</span>
+                        </div>
+                        <span class="mt-2 text-[9px] font-bold px-3 py-1 bg-rose-50 text-rose-800 rounded-full border border-rose-100 shadow-sm animate-pulse select-none">Tap Seal to Open 💌</span>
+                    </div>
+
+                    <!-- Envelope front label -->
+                    <div class="mb-5 z-20 text-center pointer-events-none">
+                        <p class="font-serif-luxury italic text-rose-900 text-[13px] font-bold tracking-wide">Confidential for My Jaan</p>
+                        <p class="text-[8px] text-rose-500 font-bold tracking-widest uppercase mt-0.5">🔒 Only For Your Eyes</p>
+                    </div>
+                </div>
+
+                <!-- INTERNAL LETTER (SLIDES UP ONCE SEAL BREAKS) -->
+                <div id="parchment-sheet" class="absolute w-[95%] max-w-[315px] bg-[#fffefa] rounded-2xl shadow-2xl p-4 border border-rose-100 z-10 opacity-0 transform translate-y-20 scale-95 transition-all duration-700 flex flex-col justify-between" style="pointer-events: none; max-height: 290px;">
+                    <div class="overflow-y-auto scroller-custom flex-grow pr-1">
+                        <div class="flex justify-between items-center border-b border-pink-100 pb-1.5 mb-2.5">
+                            <span class="text-[9px] text-rose-700 font-bold tracking-wide">Dearly Beloved, ✍️</span>
+                            <span class="text-[10px] text-pink-500"><i class="fa-solid fa-heart-pulse animate-pulse"></i> Humare Dil Se</span>
+                        </div>
+                        
+                        <!-- Romantic Letter Body -->
+                        <div class="font-serif-luxury text-[11px] text-neutral-800 leading-relaxed text-center italic">
+                            <p class="mb-2.5 text-pink-700 font-bold font-romantic text-2xl not-italic">Dearest Jaan,</p>
+                            <p class="mb-2.5">
+                                Mera har ek din, har ek pyara sa lamha jo maine tumhare sath bitaya hai, mere liye sabse anmol tohfa hai. Is chote se digital bouquet me mera sara sacha pyaar aur dedication tumhare liye hai.
+                            </p>
+                            <p class="mb-2.5">
+                                Chahe kitne bhi khoobsurat phool kyun na ho jayein, jab tum ek baar pyaari si smile de deti ho na, mere liye poori duniya ke sare phool bilkul feeke padh jate hain.
+                            </p>
+                            <p class="mb-1.5">
+                                I hope tumhein ye digital surprise aur tumhara favourite Lotus pond bohot pasand aaya ho. Tum mere jeevan ki sabse khubsurat aur special insaan ho. I love you, forever and always. 💕
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Sign-off layout -->
+                    <div class="mt-2.5 border-t border-pink-100 pt-2 text-center shrink-0">
+                        <p class="text-[8px] text-neutral-400 italic">With my whole heart and devotion,</p>
+                        <p class="font-romantic text-2xl text-pink-600 font-bold leading-none mt-1">Yours, Forever Only 👩‍❤️‍👨</p>
+                        <button onclick="copyPrivateLink()" class="mt-2 px-3 py-1.5 bg-pink-50 text-pink-700 hover:bg-pink-100 active:scale-95 rounded-full text-[9px] font-bold transition-all flex items-center gap-1 mx-auto border border-pink-100 shadow-sm">
+                            <i class="fa-solid fa-link"></i> Copy Love Note
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Envelope fold-back option -->
+            <div id="btn-pack-envelope" class="mt-1 text-center hidden z-30 shrink-0">
+                <button onclick="resealLetter()" class="px-5 py-2 rounded-full border border-pink-200/60 bg-white/50 text-pink-600 hover:bg-white active:scale-95 transition-all text-[10px] font-bold shadow-sm">
+                    <i class="fa-solid fa-reply mr-1"></i> Seal Letter Back
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Gradient definitions inside SVG outside layout structures -->
+    <svg class="hidden">
+        <defs>
+            <linearGradient id="lotus-pink-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ec407a"/>
+                <stop offset="100%" stop-color="#ad1457"/>
+            </linearGradient>
+            <linearGradient id="lotus-pink-mid" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f48fb1"/>
+                <stop offset="100%" stop-color="#d81b60"/>
+            </linearGradient>
+            <linearGradient id="lotus-pink-light" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffb7c5"/>
+                <stop offset="100%" stop-color="#ec407a"/>
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- Exquisite Premium Custom Modal Popup -->
+    <div id="lux-alert-popup" class="fixed inset-0 bg-neutral-950/50 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-[2rem] p-5 max-w-xs w-full border border-pink-100 shadow-2xl text-center transform scale-95 transition-transform duration-300">
+            <div id="lux-alert-icon" class="text-4xl mb-2">🥰</div>
+            <h4 id="lux-alert-title" class="font-serif-luxury text-sm font-bold text-rose-950 mb-1">My Message</h4>
+            <p id="lux-alert-message" class="text-[10px] text-neutral-500 leading-relaxed mb-4">Cute love messages here.</p>
+            <button onclick="hideLuxAlert()" class="px-5 py-2.5 bg-gradient-to-r from-pink-500 to-rose-400 text-white font-bold rounded-full active:scale-95 transition-all text-[11px] w-full shadow-md shadow-pink-200">
+                With All My Love ❤️
+            </button>
+        </div>
+    </div>
+
+    <!-- Page Footer -->
+    <footer class="relative z-10 w-full text-center py-2 bg-white/10 text-[8px] text-pink-600/70 flex items-center justify-center gap-1 shrink-0 border-t border-pink-100/20">
+        <span>Made with infinite care in our secret corner</span>
+        <i class="fa-solid fa-heart animate-pulse text-red-500"></i>
+    </footer>
+
+    <script>
+        // High fidelity romantic custom quotes for flowers
+        const COMPENDIUM_FLOWER_NOTES = {
+            rose: {
+                message: '"Tumhare sath bitaya hua har lamha, is Red Rose ki tarah khilta hai jaan. I love you so much!"',
+                color: '#e91e63'
+            },
+            tulip: {
+                message: '"Blush Tulips bohot sweet aur pure hote hain—bilkul tumhare pyare se smile ki tarah jo mera din bana deti hai."',
+                color: '#ff8a80'
+            },
+            lily: {
+                message: '"Lilac Lilies sachi devotion aur soulmate connection ko darshata hai, jo sirf tumhare liye hai."',
+                color: '#f8bbd0'
+            },
+            sunflower: {
+                message: '"Jaise sunflower suraj ki taraf dekhta hai, waise hi meri duniya tumhare chehre ki khushi par tiki rehti hai."',
+                color: '#fbc02d'
+            },
+            lavender: {
+                message: '"Lavender ki khushbu aur sukoon, bilkul tumhare gale lagne jaisa mehsus hota hai. Sab kuch ekdum calm!"',
+                color: '#b39ddb'
+            },
+            daisy: {
+                message: '"Daisies sachi wafadari aur care ko batata h. Chahe jo ho jaye, tumhara ye hath kabhi nahi chutega."',
+                color: '#fff9c4'
+            }
+        };
+
+        const COMPENDIUM_LOTUS_NOTES = {
+            1: {
+                title: "🌸 Purity of My Love",
+                content: '"Gande paani me reh kar bhi Lotus sabse pavitra aur sundar rehta hai. Is bheed-bhad wali duniya me tum mera sabse pure aur magical sukoon ho jaan!"'
+            },
+            2: {
+                title: "🪷 Dedicated to My Princess (Your Favorite!)",
+                content: '"Mujhe yaad tha ki tumhe Lotus sabse zyada pasand hai, tabhi maine is pure page ko tumhare liye chupa kar banaya hai taaki tumhe surprise de saku! Tum mere dil ki rani ho."'
+            },
+            3: {
+                title: "✨ Elegant Serenity",
+                content: '"Lotus ke bloom hone ki tarah, jagah-jagah jabse tum mere life me aayi ho, mere andar ek bohot behtar badlav aaya hai. Tum mere liye bohot bhagyashali ho."'
+            }
+        };
+
+        // State Store variables
+        let bouquetStack = [];
+        const CAPACITY_LIMIT = 12;
+        let isLotusUnlocked = false;
+
+        // Custom Web Audio synthesis for warm fairy-like chimes
+        let audioEngine = null;
+        function emitChimeSound(freq = 440) {
+            try {
+                if (!audioEngine) {
+                    audioEngine = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                const oscillator = audioEngine.createOscillator();
+                const gainControl = audioEngine.createGain();
+                
+                oscillator.connect(gainControl);
+                gainControl.connect(audioEngine.destination);
+                
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(freq, audioEngine.currentTime);
+                
+                gainControl.gain.setValueAtTime(0.15, audioEngine.currentTime);
+                gainControl.gain.exponentialRampToValueAtTime(0.001, audioEngine.currentTime + 1.4);
+                
+                oscillator.start();
+                oscillator.stop(audioEngine.currentTime + 1.4);
+            } catch (error) {
+                console.log("Audio not authorized or initialized");
+            }
+        }
+
+        // Add soft haptic touch vibration when interacting
+        function performMobileHaptic() {
+            if (navigator.vibrate) {
+                navigator.vibrate(15);
+            }
+        }
+
+        // Tap/Click anywhere to generate ambient floating hearts
+        document.body.addEventListener('click', function(e) {
+            if (e.target.tagName === 'BUTTON' || e.target.closest('button')) return;
+
+            const container = document.getElementById('ambient-particles');
+            const heart = document.createElement('div');
+            heart.classList.add('ambient-heart');
+            heart.innerHTML = `<i class="fa-solid ${Math.random() > 0.55 ? 'fa-heart' : 'fa-heart-circle-check'}"></i>`;
+            
+            const dimensions = Math.random() * 14 + 8;
+            heart.style.left = (e.clientX - dimensions/2) + 'px';
+            heart.style.top = (e.clientY - dimensions/2) + 'px';
+            heart.style.fontSize = dimensions + 'px';
+            
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        });
+
+        function changeSection(paneId) {
+            emitChimeSound(523.25); // C5 note
+            performMobileHaptic();
+
+            document.querySelectorAll('.tab-pane').forEach(pane => {
+                pane.classList.remove('active');
+            });
+
+            document.querySelectorAll('header nav button').forEach(btn => {
+                btn.className = "flex-1 py-2 rounded-full text-[11px] font-semibold tracking-wide transition-all duration-300 flex items-center justify-center gap-1.5 bg-pink-50/70 text-pink-600 border border-pink-100";
+            });
+
+            document.getElementById(`pane-${paneId}`).classList.add('active');
+            
+            // Activate current selection
+            document.getElementById(`tab-nav-${paneId}`).className = "flex-1 py-2 rounded-full text-[11px] font-semibold tracking-wide transition-all duration-300 flex items-center justify-center gap-1.5 bg-pink-500 text-white shadow-md shadow-pink-200";
+        }
+
+        function insertFlower(flowerKey) {
+            if (bouquetStack.length >= CAPACITY_LIMIT) {
+                showLuxAlert("💐 Guldasta Full!", "Hamara guldasta pehle se hi pyaare phoolon se bhara hai jaan. Wrap karke surprise unlock karo!", "🥰");
+                return;
+            }
+
+            bouquetStack.push(flowerKey);
+            refreshFlowerTracker();
+            performMobileHaptic();
+
+            emitChimeSound(320 + (bouquetStack.length * 35));
+
+            // Load and pop text message
+            const noteData = COMPENDIUM_FLOWER_NOTES[flowerKey];
+            const textPanel = document.getElementById('dynamic-love-note');
+            textPanel.style.opacity = '0';
+            setTimeout(() => {
+                textPanel.innerHTML = `<p class="font-serif-luxury italic text-[11px] text-pink-900 leading-relaxed">${noteData.message}</p>`;
+                textPanel.style.opacity = '1';
+            }, 150);
+
+            // Generate premium SVG elements for each flower dynamically
+            const container = document.getElementById('canvas-flowers');
+            const item = document.createElement('div');
+            
+            // Layout offsets based on capacity
+            const randomOffset = Math.random() * 70 + 75; 
+            const tiltAngle = Math.random() * 30 - 15;
+            const verticalHeight = Math.random() * 20 + 25;
+
+            item.style.position = 'absolute';
+            item.style.left = `calc(${randomOffset}px - 28px)`;
+            item.style.bottom = `${verticalHeight}%`;
+            item.style.setProperty('--rot', `${tiltAngle}deg`);
+            item.style.zIndex = Math.floor(verticalHeight);
+            item.className = "flower-stem-container w-14 h-32 origin-bottom select-none";
+
+            // Beautiful flower vectors (Vaporware soft pink aesthetic)
+            let artSVG = '';
+            if (flowerKey === 'rose') {
+                artSVG = `
+                    <svg viewBox="0 0 100 220" class="w-full h-full">
+                        <path d="M50,160 Q44,110 50,20" stroke="#1b5e20" stroke-width="4.5" fill="none"/>
+                        <!-- Leaves -->
+                        <path d="M50,90 Q18,78 30,62 Q45,68 50,90" fill="#1b5e20"/>
+                        <path d="M50,115 Q82,108 70,92 Q55,98 50,115" fill="#1b5e20"/>
+                        <!-- Blossom -->
+                        <g transform="translate(50, 20) scale(1.15)">
+                            <ellipse cx="0" cy="0" rx="20" ry="18" fill="#d81b60"/>
+                            <path d="M-15,-4 C-10,-15 10,-15 15,-4 C20,10 -20,10 -15,-4" fill="#ad1457"/>
+                            <path d="M-8,-8 C-5,-18 5,-18 8,-8 C11,2 -11,2 -8,-8" fill="#880e4f"/>
+                            <circle cx="0" cy="-2" r="5" fill="#5c002f"/>
+                        </g>
+                    </svg>
+                `;
+            } else if (flowerKey === 'tulip') {
+                artSVG = `
+                    <svg viewBox="0 0 100 220" class="w-full h-full">
+                        <path d="M50,160 Q46,105 50,25" stroke="#2e7d32" stroke-width="4" fill="none"/>
+                        <path d="M50,115 Q26,90 35,60 Q46,80 50,115" fill="#2e7d32"/>
+                        <g transform="translate(50, 25) scale(1.1)">
+                            <path d="M-15,-20 C-25,2 -15,16 0,16 C15,16 25,2 14,-20 C9,-9 -9,-9 -15,-20" fill="#f48fb1" stroke="#c2185b" stroke-width="0.8"/>
+                            <path d="M-10,-22 C-15,-4 0,9 0,9 C0,9 15,-4 10,-22 C4,-11 -4,-11 -10,-22 Z" fill="#ffb7c5"/>
+                            <path d="M-5,-25 C0,-9 0,4 0,4 C0,4 0,-9 5,-25" fill="#ec407a"/>
+                        </g>
+                    </svg>
+                `;
+            } else if (flowerKey === 'lily') {
+                artSVG = `
+                    <svg viewBox="0 0 100 220" class="w-full h-full">
+                        <path d="M50,160 Q54,105 50,25" stroke="#2e7d32" stroke-width="4" fill="none"/>
+                        <g transform="translate(50, 25) scale(1.1)">
+                            <path d="M0,0 Q-24,-14 -24,-33 Q-5,-25 0,0" fill="#ffffff" stroke="#f48fb1" stroke-width="0.8"/>
+                            <path d="M0,0 Q24,-14 24,-33 Q5,-25 0,0" fill="#ffffff" stroke="#f48fb1" stroke-width="0.8"/>
+                            <path d="M0,0 Q0,-29 0,-42 Q9,-25 0,0" fill="#fff0f3" stroke="#f48fb1" stroke-width="0.8"/>
+                            <path d="M0,0 Q-19,10 -34,5 Q-15,-10 0,0" fill="#ffffff" stroke="#f48fb1" stroke-width="0.8"/>
+                            <path d="M0,0 Q19,10 34,5 Q15,-10 0,0" fill="#ffffff" stroke="#f48fb1" stroke-width="0.8"/>
+                            <circle cx="-5" cy="-18" r="2" fill="#e65100"/>
+                            <line x1="0" y1="0" x2="-5" y2="-16" stroke="#c0ca33" stroke-width="1"/>
+                            <circle cx="5" cy="-18" r="2" fill="#e65100"/>
+                            <line x1="0" y1="0" x2="5" y2="-16" stroke="#c0ca33" stroke-width="1"/>
+                        </g>
+                    </svg>
+                `;
+            } else if (flowerKey === 'sunflower') {
+                artSVG = `
+                    <svg viewBox="0 0 100 220" class="w-full h-full">
+                        <path d="M50,160 L50,45" stroke="#2e7d32" stroke-width="4.5" fill="none"/>
+                        <path d="M50,105 Q22,90 32,70 Q45,85 50,105" fill="#1b5e20"/>
+                        <g transform="translate(50, 45) scale(0.95)">
+                            <circle cx="0" cy="0" r="15" fill="#fbc02d"/>
+                            <polygon points="0,-26 -6,-10 6,-10" fill="#fbc02d"/>
+                            <polygon points="0,26 -6,9 6,9" fill="#fbc02d"/>
+                            <polygon points="-26,0 -10,-6 -10,6" fill="#fbc02d"/>
+                            <polygon points="26,0 10,-6 10,6" fill="#fbc02d"/>
+                            <polygon points="-18,-18 -12,0 -4,-10" fill="#ffeb3b"/>
+                            <polygon points="18,18 12,0 4,10" fill="#ffeb3b"/>
+                            <polygon points="18,-18 0,-12 10,-4" fill="#ffeb3b"/>
+                            <polygon points="-18,18 0,12 -10,4" fill="#ffeb3b"/>
+                            <circle cx="0" cy="0" r="10.5" fill="#3e2723"/>
+                        </g>
+                    </svg>
+                `;
+            } else if (flowerKey === 'lavender') {
+                artSVG = `
+                    <svg viewBox="0 0 100 220" class="w-full h-full">
+                        <path d="M50,170 L50,30" stroke="#2e7d32" stroke-width="3"/>
+                        <g transform="translate(50, 15) scale(1.15)">
+                            <circle cx="0" cy="28" r="5" fill="#b39ddb"/>
+                            <circle cx="-4" cy="23" r="4.5" fill="#9575cd"/>
+                            <circle cx="4" cy="23" r="4.5" fill="#9575cd"/>
+                            <circle cx="0" cy="16" r="5" fill="#b39ddb"/>
+                            <circle cx="-5" cy="11" r="4.5" fill="#7e57c2"/>
+                            <circle cx="5" cy="11" r="4.5" fill="#7e57c2"/>
+                            <circle cx="0" cy="4" r="4" fill="#9575cd"/>
+                            <circle cx="-4" cy="-1" r="4" fill="#673ab7"/>
+                            <circle cx="4" cy="-1" r="4" fill="#673ab7"/>
+                        </g>
+                    </svg>
+                `;
+            } else if (flowerKey === 'daisy') {
+                artSVG = `
+                    <svg viewBox="0 0 100 220" class="w-full h-full">
+                        <path d="M50,160 L50,45" stroke="#2e7d32" stroke-width="4" fill="none"/>
+                        <g transform="translate(50, 42) scale(0.95)">
+                            <ellipse cx="0" cy="-18" rx="5" ry="12" fill="#ffffff" stroke="#e0e0e0" stroke-width="0.6"/>
+                            <ellipse cx="0" cy="18" rx="5" ry="12" fill="#ffffff" stroke="#e0e0e0" stroke-width="0.6"/>
+                            <ellipse cx="-18" cy="0" rx="12" ry="5" fill="#ffffff" stroke="#e0e0e0" stroke-width="0.6"/>
+                            <ellipse cx="18" cy="0" rx="12" ry="5" fill="#ffffff" stroke="#e0e0e0" stroke-width="0.6"/>
+                            <ellipse cx="-12" cy="-12" rx="9" ry="9" fill="#ffffff" stroke="#e0e0e0" stroke-width="0.6"/>
+                            <ellipse cx="12" cy="12" rx="9" ry="9" fill="#ffffff" stroke="#e0e0e0" stroke-width="0.6"/>
+                            <ellipse cx="-12" cy="12" rx="9" ry="9" fill="#ffffff" stroke="#e0e0e0" stroke-width="0.6"/>
+                            <ellipse cx="12" cy="-12" rx="9" ry="9" fill="#ffffff" stroke="#e0e0e0" stroke-width="0.6"/>
+                            <circle cx="0" cy="0" r="8" fill="#ffb300"/>
+                        </g>
+                    </svg>
+                `;
+            }
+
+            item.innerHTML = artSVG;
+            container.appendChild(item);
+        }
+
+        function refreshFlowerTracker() {
+            document.getElementById('flower-tracker').innerText = `${bouquetStack.length} / ${CAPACITY_LIMIT} Added`;
+        }
+
+        function emptyVase() {
+            emitChimeSound(200);
+            performMobileHaptic();
+            bouquetStack = [];
+            refreshFlowerTracker();
+            document.getElementById('canvas-flowers').innerHTML = '';
+            document.getElementById('dynamic-love-note').innerHTML = `
+                <p class="font-serif-luxury italic text-[11px] text-pink-950 leading-relaxed">"Tumhe jo phool pasand ho niche se tap karke is beautiful vase me sajao. Har phool ke sath mera ek secret message khulega..."</p>
+            `;
+        }
+
+        function wrapPresent() {
+            if (bouquetStack.length === 0) {
+                showLuxAlert("💐 Vase is Empty", "Pehle guldaste me kuch khubsurat se phool toh sajao jaan! Tabhi toh wrap karenge na.", "🥰");
+                return;
+            }
+
+            emitChimeSound(523.25);
+            setTimeout(() => emitChimeSound(659.25), 100);
+            setTimeout(() => emitChimeSound(783.99), 200);
+            performMobileHaptic();
+            
+            const txtMsg = document.getElementById('wrap-card-msg');
+            
+            let loveWording = `"Humare is pyaare guldaste me ${bouquetStack.length} phool hain, bilkul usi tarah mera pyaar bhi tumhare liye hamesha badhta rahega."`;
+            
+            if (bouquetStack.includes('rose') && bouquetStack.includes('lily')) {
+                loveWording = `"Roses ki deewanagi aur Lilies ka devotion—ye combination mera sacha dil sirf tumhare liye lekar aaya hai."`;
+            }
+
+            txtMsg.innerText = loveWording;
+            
+            const overlay = document.getElementById('wrapping-overlay');
+            overlay.classList.remove('hidden');
+        }
+
+        function unveilWrapping() {
+            emitChimeSound(440);
+            performMobileHaptic();
+            const overlay = document.getElementById('wrapping-overlay');
+            overlay.classList.add('hidden');
+        }
+
+        function unlockLotusSurprise() {
+            isLotusUnlocked = true;
+            
+            const lotusNav = document.getElementById('tab-nav-lotus');
+            lotusNav.classList.remove('hidden');
+
+            // Magical chord cascade
+            emitChimeSound(523.25);
+            setTimeout(() => emitChimeSound(659.25), 100);
+            setTimeout(() => emitChimeSound(783.99), 200);
+            setTimeout(() => emitChimeSound(1046.50), 300);
+            performMobileHaptic();
+
+            unveilWrapping();
+            changeSection('lotus');
+
+            showLuxAlert("🪷 A Secret Surprise!", "Mujhe yaad tha ki Lotus tumhara sabse pasandida phool hai! Isiliye maine secret lake pond banaya hai. Lake me floating lotuses ko touch karke unhe bloom karo!", "👸");
+        }
+
+        function triggerLotusBloom(index) {
+            const svgEl = document.getElementById(`svg-lotus-${index}`);
+            const nodeEl = document.getElementById(`lotus-node-${index}`);
+            const rip = document.getElementById(`ripple-${index}`);
+            
+            const indicatorLabel = document.getElementById(`txt-lotus-${index}`);
+            const beacon = document.getElementById(`l${index}-beacon`);
+
+            emitChimeSound(880 - (index * 90));
+            performMobileHaptic();
+
+            // Ripple triggers
+            if (rip) {
+                rip.style.opacity = "1";
+            }
+
+            // Lotus Petals Bloom via targeted transform properties
+            const backPetals = svgEl.querySelectorAll('.lotus-petal-back');
+            const midPetals = svgEl.querySelectorAll('.lotus-petal-mid');
+            const frontPetals = svgEl.querySelectorAll('.lotus-petal-front');
+            const stamen = svgEl.querySelector('.lotus-stamen');
+
+            // Set beautiful expanding transitions
+            backPetals[0].style.transform = "translateX(-15px) rotate(-22deg) scale(0.95)";
+            backPetals[1].style.transform = "translateX(15px) rotate(22deg) scale(0.95)";
+
+            midPetals[0].style.transform = "translateX(-10px) rotate(-14deg) scale(1.02)";
+            midPetals[1].style.transform = "translateX(10px) rotate(14deg) scale(1.02)";
+
+            frontPetals[0].style.transform = "translateY(-4px) scale(1.08)";
+
+            if (stamen) {
+                stamen.style.opacity = "1";
+                stamen.style.transform = "translate(50px, 60px) scale(1)";
+            }
+
+            if (beacon) {
+                beacon.style.display = "none";
+            }
+
+            if (indicatorLabel) {
+                indicatorLabel.innerText = "Bloomed! 🪷";
+                indicatorLabel.className = "text-[8px] text-pink-100 bg-pink-700/90 px-2 py-0.5 rounded-full border border-pink-400/20 text-center truncate w-full select-none mt-1 font-extrabold animate-pulse shadow-sm";
+            }
+
+            // Unfold notes panel
+            const noteArea = document.getElementById('box-lotus-message');
+            const noteTitle = document.getElementById('hdr-lotus-msg');
+            const noteContent = document.getElementById('desc-lotus-msg');
+
+            noteArea.style.opacity = '0';
+            setTimeout(() => {
+                noteTitle.innerText = COMPENDIUM_LOTUS_NOTES[index].title;
+                noteContent.innerText = COMPENDIUM_LOTUS_NOTES[index].content;
+                noteArea.style.opacity = '1';
+                noteArea.style.pointerEvents = 'auto';
+            }, 200);
+        }
+
+        function unsealLetter() {
+            const stamp = document.getElementById('stamp-seal');
+            const flap = document.getElementById('envelope-flap-el');
+            const parchment = document.getElementById('parchment-sheet');
+            const envelopeCasing = document.getElementById('envelope-casing');
+            const btnPack = document.getElementById('btn-pack-envelope');
+
+            emitChimeSound(440);
+            setTimeout(() => emitChimeSound(554.37), 100);
+            setTimeout(() => emitChimeSound(659.25), 200);
+            setTimeout(() => emitChimeSound(880), 300);
+            performMobileHaptic();
+
+            // Disappear wax seal stamp
+            stamp.style.opacity = '0';
+            stamp.style.pointerEvents = 'none';
+            
+            // Flip open flap
+            flap.classList.add('open');
+
+            // Slide down casing and reveal sheet up
+            envelopeCasing.style.transform = "translateY(115px)";
+            envelopeCasing.style.pointerEvents = "none";
+            
+            setTimeout(() => {
+                parchment.style.opacity = '1';
+                parchment.style.transform = "translateY(-40px) scale(1.02)";
+                parchment.style.pointerEvents = 'auto';
+                parchment.style.zIndex = '35';
+                
+                btnPack.classList.remove('hidden');
+            }, 450);
+        }
+
+        function resealLetter() {
+            emitChimeSound(330);
+            performMobileHaptic();
+            
+            const stamp = document.getElementById('stamp-seal');
+            const flap = document.getElementById('envelope-flap-el');
+            const parchment = document.getElementById('parchment-sheet');
+            const envelopeCasing = document.getElementById('envelope-casing');
+            const btnPack = document.getElementById('btn-pack-envelope');
+
+            parchment.style.opacity = '0';
+            parchment.style.transform = "translateY(20px) scale(0.95)";
+            parchment.style.pointerEvents = 'none';
+            parchment.style.zIndex = '10';
+
+            setTimeout(() => {
+                envelopeCasing.style.transform = "translateY(0)";
+                envelopeCasing.style.pointerEvents = "auto";
+                
+                stamp.style.opacity = '1';
+                stamp.style.pointerEvents = 'auto';
+                flap.classList.remove('open');
+                
+                btnPack.classList.add('hidden');
+            }, 450);
+        }
+
+        function copyPrivateLink() {
+            const shareString = `Dear Jaan, I built a private digital flower bouquet and written a secret letter for you! Open it here! 💐💖`;
+            performMobileHaptic();
+            
+            const inputField = document.createElement("textarea");
+            document.body.appendChild(inputField);
+            inputField.value = shareString;
+            inputField.select();
+            document.execCommand("copy");
+            document.body.removeChild(inputField);
+
+            showLuxAlert("📋 Copy Success", "Tumhara personal sweet note message clipboard me copy ho gaya hai. WhatsApp par use direct send kardo!", "🎉");
+        }
+
+        function showLuxAlert(title, message, icon = "🥰") {
+            const popup = document.getElementById('lux-alert-popup');
+            const popupContent = popup.querySelector('div');
+            
+            document.getElementById('lux-alert-icon').innerText = icon;
+            document.getElementById('lux-alert-title').innerText = title;
+            document.getElementById('lux-alert-message').innerText = message;
+
+            popup.classList.remove('hidden');
+            setTimeout(() => {
+                popup.classList.add('opacity-100');
+                popupContent.classList.remove('scale-95');
+                popupContent.classList.add('scale-100');
+            }, 15);
+        }
+
+        function hideLuxAlert() {
+            const popup = document.getElementById('lux-alert-popup');
+            const popupContent = popup.querySelector('div');
+
+            popup.classList.remove('opacity-100');
+            popupContent.classList.remove('scale-100');
+            popupContent.classList.add('scale-95');
+            
+            setTimeout(() => {
+                popup.classList.add('hidden');
+            }, 300);
+        }
+
+        // Initialize welcome greeting on boot
+        window.onload = function() {
+            setTimeout(() => {
+                showLuxAlert("Hello My Love! 💐", "Apne liye is empty vase me upar se flowers ko touch karke ek pyaara sa bouquet banao, aur wrap karke mere secret surprise ko unlock karo! 💖", "👸");
+            }, 700);
+        };
+    </script>
+</body>
+</html>
